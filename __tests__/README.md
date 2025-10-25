@@ -28,26 +28,31 @@ __tests__/
 ## Running Tests
 
 ### Run all tests
+
 ```bash
 npm test
 ```
 
 ### Run tests in watch mode
+
 ```bash
 npm run test:watch
 ```
 
 ### Run tests with coverage
+
 ```bash
 npm run test:coverage
 ```
 
 ### Run specific test file
+
 ```bash
 npm test -- __tests__/unit/auth/auth.service.test.ts
 ```
 
 ### Run tests for specific pattern
+
 ```bash
 npm test -- --testNamePattern="should register a new user"
 ```
@@ -55,6 +60,7 @@ npm test -- --testNamePattern="should register a new user"
 ## Test Configuration
 
 ### Jest Configuration (`jest.config.ts`)
+
 - Uses `ts-jest` for TypeScript support
 - Runs in Node.js environment
 - Includes coverage reporting
@@ -62,7 +68,9 @@ npm test -- --testNamePattern="should register a new user"
 - 10 second timeout for async operations
 
 ### Test Database
+
 Tests use a separate test database to avoid affecting development/production data:
+
 - Database URL: `process.env.DATABASE_URL` or `postgresql://test:test@localhost:5432/forum_test`
 - Database is cleaned before each test
 - Prisma client is connected/disconnected automatically
@@ -70,13 +78,14 @@ Tests use a separate test database to avoid affecting development/production dat
 ## Writing Tests
 
 ### Unit Tests
+
 Unit tests focus on testing individual functions or services in isolation.
 
 ```typescript
-import { myFunction } from '../../../src/path/to/function';
+import { myFunction } from "../../../src/path/to/function";
 
-describe('myFunction', () => {
-  it('should do something', async () => {
+describe("myFunction", () => {
+  it("should do something", async () => {
     const result = await myFunction(input);
     expect(result).toBe(expectedOutput);
   });
@@ -84,13 +93,17 @@ describe('myFunction', () => {
 ```
 
 ### Integration Tests
+
 Integration tests test complete API endpoints and workflows.
 
 ```typescript
-import request from 'supertest';
-import { setupTestEnvironment, teardownTestEnvironment } from '../../setup/test-helpers';
+import request from "supertest";
+import {
+  setupTestEnvironment,
+  teardownTestEnvironment,
+} from "../../setup/test-helpers";
 
-describe('API Endpoint', () => {
+describe("API Endpoint", () => {
   let context: TestContext;
 
   beforeAll(async () => {
@@ -101,13 +114,13 @@ describe('API Endpoint', () => {
     await teardownTestEnvironment(context);
   });
 
-  it('should work end-to-end', async () => {
+  it("should work end-to-end", async () => {
     const response = await request(context.baseUrl)
-      .post('/api/endpoint')
+      .post("/api/endpoint")
       .send(testData)
       .expect(200);
 
-    expect(response.body).toHaveProperty('id');
+    expect(response.body).toHaveProperty("id");
   });
 });
 ```
@@ -115,6 +128,7 @@ describe('API Endpoint', () => {
 ## Test Utilities
 
 ### Test Helpers (`__tests__/setup/test-helpers.ts`)
+
 - `setupTestEnvironment()`: Starts test server and cleans database
 - `teardownTestEnvironment()`: Closes server and disconnects database
 - `createTestUser()`: Creates a test user in database
@@ -122,6 +136,7 @@ describe('API Endpoint', () => {
 - `createTestPost()`: Creates a test post in database
 
 ### Test Data (`__tests__/fixtures/test-data.ts`)
+
 - Predefined valid and invalid test data
 - Factory functions for creating test entities
 - Consistent test data across all tests
@@ -129,25 +144,30 @@ describe('API Endpoint', () => {
 ## Best Practices
 
 ### 1. Test Isolation
+
 - Each test should be independent
 - Database is cleaned before each test
 - Use unique data for each test to avoid conflicts
 
 ### 2. Test Naming
+
 - Use descriptive test names that explain what is being tested
 - Follow the pattern: `should [expected behavior] when [condition]`
 
 ### 3. Test Coverage
+
 - Aim for high test coverage (>80%)
 - Cover both happy path and error scenarios
 - Test edge cases and boundary conditions
 
 ### 4. Test Performance
+
 - Keep tests fast and focused
 - Use `beforeAll` and `afterAll` for expensive setup/teardown
 - Avoid unnecessary database operations
 
 ### 5. Test Maintainability
+
 - Keep tests DRY (Don't Repeat Yourself)
 - Use shared utilities and fixtures
 - Update tests when changing business logic
@@ -170,14 +190,17 @@ NODE_ENV="test"
 ### Common Issues
 
 1. **Database connection errors**
+
    - Ensure test database exists and is accessible
    - Check DATABASE_URL environment variable
 
 2. **Import errors**
+
    - Verify file paths are correct
    - Check TypeScript compilation
 
 3. **Test timeouts**
+
    - Increase timeout in jest.config.ts
    - Check for async operations that aren't resolving
 
